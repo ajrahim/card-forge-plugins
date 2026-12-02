@@ -1,27 +1,27 @@
 {
-    "name":  "cardxforge",
-    "displayName":  "Card Forge",
-    "version":  "1.0.0",
-    "description":  "Design tabletop \u0026 TCG card templates, balance card decks, author conditional style rules, and generate transparent card artwork directly in Card Forge via hosted OAuth 2.1 MCP.",
-    "author":  {
-                   "name":  "AJR Creative LLC",
-                   "email":  "support@cardxforge.com",
-                   "url":  "https://www.cardxforge.com"
-               },
-    "homepage":  "https://www.cardxforge.com/mcp",
-    "repository":  "https://github.com/ajrahim/card-forge-plugins",
-    "privacyPolicyUrl":  "https://www.cardxforge.com/privacy",
-    "icon":  "./.claude-plugin/icon.png",
-    "license":  "MIT",
-    "keywords":  [
-                     "card-forge",
-                     "tcg",
-                     "tabletop",
-                     "card-game",
-                     "deck-builder",
-                     "template-designer",
-                     "print-and-play",
-                     "mcp"
-                 ],
-    "mcpServers":  "./.mcp.json"
+  "name": "cardxforge",
+  "displayName": "Card Forge",
+  "version": "1.0.0",
+  "description": "Design tabletop & TCG card templates, balance card decks, author conditional style rules, and generate transparent card artwork directly in Card Forge via hosted OAuth 2.1 MCP.",
+  "author": {
+    "name": "AJR Creative LLC",
+    "email": "support@cardxforge.com",
+    "url": "https://www.cardxforge.com"
+  },
+  "homepage": "https://www.cardxforge.com/mcp",
+  "repository": "https://github.com/ajrahim/card-forge-plugins",
+  "privacyPolicyUrl": "https://www.cardxforge.com/privacy",
+  "icon": "./.claude-plugin/icon.png",
+  "license": "MIT",
+  "keywords": [
+    "card-forge",
+    "tcg",
+    "tabletop",
+    "card-game",
+    "deck-builder",
+    "template-designer",
+    "print-and-play",
+    "mcp"
+  ],
+  "mcpServers": "./.mcp.json"
 }
