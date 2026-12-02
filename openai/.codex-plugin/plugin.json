@@ -1,0 +1,49 @@
+{
+  "name": "card-forge",
+  "version": "1.0.0",
+  "description": "Design tabletop & TCG card templates, balance card decks, author conditional style rules, and generate transparent card artwork directly in Card Forge via hosted OAuth 2.1 MCP.",
+  "author": {
+    "name": "AJR Creative LLC",
+    "email": "support@cardxforge.com",
+    "url": "https://www.cardxforge.com"
+  },
+  "homepage": "https://www.cardxforge.com/mcp",
+  "repository": "https://github.com/ajrahim/card-forge-plugins",
+  "license": "MIT",
+  "keywords": [
+    "card-forge",
+    "tcg",
+    "tabletop",
+    "card-game",
+    "deck-builder",
+    "template-designer",
+    "print-and-play",
+    "mcp"
+  ],
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "Card Forge",
+    "shortDescription": "Design card templates, balance TCG decks, and generate card art in Card Forge.",
+    "longDescription": "Connect Codex and ChatGPT directly to your live Card Forge tabletop and TCG studio over OAuth 2.1 MCP. Inspect projects, templates, and card datasets, dry-run validate layouts, generate unlettered foil plates and transparent die-cut badges, configure conditional faction style rules, and commit atomic edits guarded by optimistic concurrency.",
+    "developerName": "AJR Creative LLC",
+    "category": "Design",
+    "capabilities": [
+      "Interactive",
+      "Read",
+      "Write"
+    ],
+    "websiteURL": "https://www.cardxforge.com/mcp",
+    "privacyPolicyURL": "https://www.cardxforge.com/privacy",
+    "termsOfServiceURL": "https://www.cardxforge.com/terms",
+    "defaultPrompt": [
+      "List my Card Forge projects and audit the active deck's cost-to-stat balance curve.",
+      "Find every card missing artwork in my active Card Forge project and list them by faction.",
+      "Configure conditional faction frame and badge style rules on my active Card Forge template."
+    ],
+    "screenshots": [],
+    "composerIcon": "./assets/icon.png",
+    "logo": "./assets/logo.png",
+    "brandColor": "#6366F1"
+  }
+}

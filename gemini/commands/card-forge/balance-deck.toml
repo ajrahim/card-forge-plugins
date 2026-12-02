@@ -1,0 +1,11 @@
+description = "Audit and rebalance card cost-to-stat curves in a Card Forge project"
+prompt = """
+Audit and rebalance the deck in Card Forge using the connected `card-forge` MCP server.
+User arguments (optional project name/ID and balance rule): {{args}}
+
+1. Call `list_projects` and identify the target project from the user arguments (or ask the user if multiple projects exist and none was specified).
+2. Call `get_project` to inspect the current `version`, `fields`, and `rows`.
+3. Analyze the deck's cost-to-stat curve, power outliers, and faction distribution using any rule specified in the arguments (otherwise infer the cost, attack/power, health/defense, and rarity fields).
+4. Present a concise markdown table of flagged outliers with before/after stat proposals and rationale.
+5. Apply approved updates atomically via `apply_project_changes` (`update_card` operations) with the exact `expectedVersion` and a unique `changeId`, then report the new saved `version`.
+"""

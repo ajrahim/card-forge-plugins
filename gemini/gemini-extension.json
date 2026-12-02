@@ -1,0 +1,19 @@
+{
+  "name": "card-forge",
+  "version": "1.0.0",
+  "description": "Design tabletop & TCG card templates, balance card decks, author conditional style rules, and generate transparent card artwork in Card Forge via hosted OAuth 2.1 MCP.",
+  "contextFileName": "GEMINI.md",
+  "mcpServers": {
+    "card-forge": {
+      "httpUrl": "https://www.cardxforge.com/mcp",
+      "timeout": 60000,
+      "oauth": {
+        "enabled": true,
+        "scopes": [
+          "projects.read",
+          "projects.write"
+        ]
+      }
+    }
+  }
+}

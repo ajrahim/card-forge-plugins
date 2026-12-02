@@ -1,0 +1,11 @@
+description = "Configure conditional faction or rarity style rules on the active Card Forge template"
+prompt = """
+Configure data-driven conditional `styleRules` on a Card Forge template using the connected `card-forge` MCP server.
+User arguments (optional project name/ID and grouping field name): {{args}}
+
+1. Call `list_projects` and resolve the target project from the arguments.
+2. Call `get_template` (`templateId: "active"`) and `query_cards` to inspect element IDs, existing `styleRules`, and distinct values of the target grouping field (defaulting to faction, class, or rarity).
+3. Design cohesive, accessible palette, border, badge fill, and glow overrides for each group while keeping bound text legible.
+4. Preserve unrelated existing `styleRules` unless asked to replace all rules, then apply atomically via `apply_project_changes` (`set_style_rules`) with the exact `expectedVersion` and a unique `changeId`.
+5. Report the new saved `version` and summarize the applied rules.
+"""

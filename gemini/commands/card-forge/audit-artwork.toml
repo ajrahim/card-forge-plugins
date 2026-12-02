@@ -1,0 +1,11 @@
+description = "Find every card missing artwork in a Card Forge project for pre-print QA"
+prompt = """
+Run a pre-print artwork audit on a Card Forge project using the connected `card-forge` MCP server.
+User arguments (optional project name/ID and image field name): {{args}}
+
+1. Call `list_projects` to identify the target project from the arguments (or ask the user to choose if omitted).
+2. Call `get_template` with `templateId: "active"` to detect the bound image field name if none was provided.
+3. Call `query_cards` with `missingImageField` set to that image field name.
+4. Present a grouped checklist (by faction or card type) listing each missing card's 0-based `rowIndex` and title, plus total artwork coverage percentage.
+5. Offer to generate unlettered illustrations for missing cards via `generate_card_asset` and bind them via `apply_project_changes`.
+"""
