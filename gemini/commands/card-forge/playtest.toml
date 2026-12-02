@@ -1,0 +1,9 @@
+description = "Play an interactive sample card game against AI or run Monte Carlo deck simulations"
+prompt = """
+Launch a grounded Card Forge playtest session using the connected card-forge MCP server.
+User input: {{args}}
+
+1. Call simulate_playtest with mode "start_match" (live Player vs AI game), "draw_hand" (opening hand/mulligan check), or "auto_sim" (25-game AI-vs-AI balance simulation).
+2. In start_match mode, act as fair referee and AI opponent while keeping the AI opponent's hand completely hidden until played. Show Turn 1 clearly and invite the player's move.
+3. In auto_sim mode, summarize win rates, average turns, opening brick rate, MVP cards, and Game #1 highlights, then offer balance edits via apply_project_changes.
+"""

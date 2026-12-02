@@ -13,50 +13,43 @@ Connect **Google Gemini CLI** directly to your live [Card Forge](https://www.car
 
 ## Included Capabilities
 
-### Hosted MCP Tools (`https://www.cardxforge.com/mcp`)
+### Hosted MCP Tools (14 Tools on `https://www.cardxforge.com/mcp`)
 | Tool | Scope | Purpose |
 | --- | --- | --- |
-| `list_projects` | `projects.read` | List accessible projects with template count, card count, role, and version |
-| `get_project` | `projects.read` | Fetch complete project snapshot (templates, fields, rows, version) |
-| `get_template` | `projects.read` | Inspect a template's canvas, element layers, conditional `styleRules`, and schema |
-| `query_cards` | `projects.read` | Filter cards by keyword, exact field match, or missing artwork slots |
+| `list_projects` | `projects.read` | List accessible projects with template names, card count, role, and version |
+| `get_project` | `projects.read` | Fetch complete project snapshot (accepts `projectId` or `projectName`) |
+| `get_template` | `projects.read` | Inspect a template's canvas, layers, conditional `styleRules`, and schema |
+| `query_cards` | `projects.read` | List, search, filter, sort, and paginate cards from any project or deck |
+| `search_cards_across_projects` | `projects.read` | Search for cards by keyword, field value, or missing art across all projects |
+| `analyze_deck_stats` | `projects.read` | Compute cost/stat curves, faction distributions, duplicates, z-score outliers, and binding QA |
 | `validate_card_spec` | `projects.read` | Dry-run validate and normalize a card layout spec without saving |
+| `simulate_playtest` | `projects.read` | Deal opening hands (`draw_hand`), start live Player vs AI games (`start_match`), or run 1–100 AI-vs-AI simulations (`auto_sim`) |
+| `export_deck` | `projects.read` | Export CSV, JSON, Markdown spoiler tables, or 9-up / 69-up pre-print manifests |
+| `create_project` | `projects.write` | Create a brand-new Card Forge project with custom schema, themed template, and starter cards |
+| `add_cards` | `projects.write` | Add or generate 1–50 cards in one step (auto-creating missing columns + optional AI artwork) |
+| `design_template` | `projects.write` | Design a new or updated template in `basic` or `advanced` (AI foil plate) mode, or from a reference image URL/data URL |
 | `generate_card_asset` | `projects.write` | Generate unlettered TCG foil plates, transparent frames, die-cut badges, or card art |
-| `apply_project_changes` | `projects.write` | Atomically commit 1–30 edits (`add_fields`, `append_cards`, `update_card`, `delete_cards`, `update_canvas`, `upsert_elements`, `set_style_rules`) guarded by `expectedVersion` and `changeId` |
+| `apply_project_changes` | `projects.write` | Atomically commit 1–30 edits (cards, fields, template CRUD, canvas, elements, `styleRules`) guarded by `expectedVersion` and `changeId` |
 
-### Bundled Context, Commands & Skills
-- **Context Playbook (`GEMINI.md`)** — Loaded automatically on session start to enforce inspect-first reads, spec dry-runs, and atomic `expectedVersion` + `changeId` writes.
-- **Custom Slash Commands (`commands/card-forge/*.toml`)**
-  - `/card-forge:balance-deck` — Audit and rebalance deck cost/stat curves.
-  - `/card-forge:audit-artwork` — Find cards missing artwork before print export.
-  - `/card-forge:style-factions` — Generate data-driven faction/rarity `styleRules`.
-- **Agent Skills (`skills/`)**
-  - `card-template-designer`
-  - `deck-balancer-and-qa`
+### Bundled Context, Commands (`9`) & Skills (`5`)
+- **Context Playbook (`GEMINI.md`)** — Loaded automatically on session start.
+- **Custom Slash Commands (`commands/card-forge/*.toml`)**: `/card-forge:list-cards`, `/card-forge:add-cards`, `/card-forge:generate-cards`, `/card-forge:design-template`, `/card-forge:search-cards`, `/card-forge:playtest`, `/card-forge:balance-deck`, `/card-forge:audit-artwork`, `/card-forge:style-factions`.
+- **Agent Skills (`skills/`)**: `card-template-designer`, `deck-balancer-and-qa`, `card-set-generator`, `playtest-arena`, `cross-project-librarian`.
 
 ---
 
 ## Installation & Authentication
 
-### Local Link (Development / Testing)
-```bash
-cd gemini
-gemini extensions link .
-```
-
-### Install from Repository
 ```bash
 git clone https://github.com/ajrahim/card-forge-plugins.git
 gemini extensions link ./card-forge-plugins/gemini
 ```
 
-### Sign In via OAuth 2.1
-Inside Gemini CLI, verify the extension is active and sign in to your Card Forge **Pro**, **Team**, or **Studio** account:
+Inside Gemini CLI, verify the extension and sign in via OAuth 2.1:
 ```text
 /extensions list
 /mcp auth card-forge
 ```
-Gemini CLI automatically discovers Card Forge's OAuth 2.1 + PKCE + Dynamic Client Registration metadata via `https://www.cardxforge.com/.well-known/oauth-protected-resource/mcp` and stores tokens securely in your OS keychain.
 
 ---
 
@@ -64,14 +57,5 @@ Gemini CLI automatically discovers Card Forge's OAuth 2.1 + PKCE + Dynamic Clien
 
 - **Where data is sent:** Tool calls connect over HTTPS exclusively to the hosted Card Forge MCP server at `https://www.cardxforge.com/mcp` (operated by AJR Creative LLC).
 - **Authentication:** Users sign in via OAuth 2.1 + PKCE (`S256`) with least-privilege scopes (`projects.read`, `projects.write`) or a user-managed Personal Access Token. Zero API keys or credentials are bundled in this extension.
-- **What data is processed:** Only the Card Forge project IDs, template specs, card rows, style rules, and explicit image-generation prompts requested by the user during a session are read or written to the user's own Card Forge workspace.
+- **What data is processed:** Only the Card Forge project IDs, template specs, card rows, style rules, optional reference image URLs, and explicit image-generation prompts requested by the user during a session are read or written to the user's own Card Forge workspace.
 - **Revocation & deletion:** Users can revoke OAuth grants or Personal Access Tokens at any time from `https://www.cardxforge.com/account/mcp` and review our full [Privacy Policy](https://www.cardxforge.com/privacy) and [Terms of Service](https://www.cardxforge.com/terms).
-
----
-
-## Official Gemini Extensions Gallery Submission Checklist
-
-- Valid `gemini-extension.json` at the extension root with `httpUrl: "https://www.cardxforge.com/mcp"`, `oauth.enabled: true`, `scopes: ["projects.read", "projects.write"]`, and `contextFileName: "GEMINI.md"`.
-- Zero hardcoded API keys or static tokens anywhere in the bundle.
-- Custom TOML commands under `commands/card-forge/` and Agent Skills under `skills/`.
-- Submit to the official Gemini CLI Extensions Gallery (`https://geminicli.com/extensions`).

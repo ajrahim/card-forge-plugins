@@ -2,7 +2,7 @@
   "name": "cardxforge",
   "displayName": "Card Forge",
   "version": "1.0.0",
-  "description": "Design tabletop & TCG card templates, balance card decks, author conditional style rules, and generate transparent card artwork directly in Card Forge via hosted OAuth 2.1 MCP.",
+  "description": "Design basic, advanced, or reference-image card templates, list/search cards across projects, generate balanced cards and transparent artwork, analyze deck curves, export print manifests, and playtest live matches vs AI in Card Forge via hosted OAuth 2.1 MCP.",
   "author": {
     "name": "AJR Creative LLC",
     "email": "support@cardxforge.com",

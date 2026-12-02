@@ -1,0 +1,9 @@
+description = "Add specific new cards to a Card Forge project or deck"
+prompt = """
+Add new cards directly into a Card Forge project using the connected card-forge MCP server.
+User input: {{args}}
+
+1. Inspect the target project's schema via query_cards (limit: 5) or list_projects.
+2. Build sanitized card row objects matching the project's exact field names and types.
+3. Call add_cards with autoAddMissingFields: true and report the added row indices, totalCards, and new saved version.
+"""

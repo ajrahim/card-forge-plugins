@@ -1,0 +1,9 @@
+description = "List, filter, and sort cards from any Card Forge project or deck"
+prompt = """
+List cards from the requested Card Forge project using the connected card-forge MCP server.
+User input: {{args}}
+
+1. Call query_cards passing projectName or projectId (or call list_projects first if omitted).
+2. Apply any requested search term, filterField/filterValue, or sortBy/sortOrder.
+3. Present a clean markdown table showing rowIndex, name, key stats, faction/rarity/type, and artwork status, along with totalCards and current version.
+"""

@@ -1,0 +1,9 @@
+description = "Design, balance, and generate new cards (with optional AI artwork) for a Card Forge deck"
+prompt = """
+Generate balanced new cards for a Card Forge project using the connected card-forge MCP server.
+User input: {{args}}
+
+1. Call analyze_deck_stats and query_cards (limit: 20) to learn the deck's schema, cost/stat curves, factions, rarities, and existing card names.
+2. Design the requested number of original, balanced cards (default 5), previewing them cleanly in a markdown table.
+3. Save them with add_cards (setting generateArtwork: true with a cohesive artStylePrompt if artwork was requested, in batches of up to 5 cards) and report the saved version.
+"""

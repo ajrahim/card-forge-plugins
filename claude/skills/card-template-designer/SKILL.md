@@ -1,39 +1,35 @@
 ---
 name: card-template-designer
-description: Design, inspect, validate, and update Card Forge card templates, element layers, die-cut artwork assets, and conditional style rules using the Card Forge MCP server. Activate when the user wants to design a card layout, adjust typography/frames/badges, generate card art or die-cut icons, or configure faction/rarity style rules in Card Forge.
+description: Design, inspect, validate, and update Card Forge card templates (basic, advanced with AI foil plates/emblems, or inspired by a reference image), manage multiple templates per deck, generate transparent die-cut assets, and author conditional style rules via MCP. Activate when the user wants to design a new card template, restyle a deck from an image reference, adjust layers/typography, or configure faction/rarity style rules.
 ---
 
 # Card Forge Template Designer
 
-Use the hosted Card Forge MCP server (`https://www.cardxforge.com/mcp`) to inspect and update card templates safely and atomically.
+Use the hosted Card Forge MCP server (`https://www.cardxforge.com/mcp`) to design brand-new card templates or refine existing layouts safely and atomically.
 
-## Mandatory Workflow
+## Designing a New Template (`design_template`)
 
-1. **Always inspect before editing**:
-   - Call `list_projects` first to identify the target `projectId` and confirm `role` and current `version`.
-   - Call `get_template` with `{ projectId, templateId: "active" }` (or a specific `templateId`) to retrieve the current `version`, `canvas`, `elements`, `styleRules`, and `fields`.
-2. **Respect the Card Forge canvas & layer contract**:
-   - Keep every element inside the card canvas bounds (`canvas.width` x `canvas.height`, preserving safe margins of at least `16px`–`24px`).
-   - Supported element types: `"shape"`, `"image-placeholder"`, `"text"`, `"badge"`, `"image"`, and `"group"`.
-   - Use `binding` on `"text"`, `"badge"`, and `"image-placeholder"` elements to connect directly to project `fields` names (or `{field}` interpolation in text).
-   - Ensure every layer has a unique `id` and an intentional `zIndex` hierarchy (backdrop `<` artwork `<` frame `<` text/badges).
-3. **Generate commercial-grade assets when visual polish is requested**:
-   - Use `generate_card_asset` with `{ projectId, prompt, role, aspectRatio, transparent }` to generate unlettered surface plates, transparent cutout frames, die-cut badge emblems, or card illustrations saved to workspace media.
-   - Always prompt for **unlettered** artwork with no embedded text or numbers so live data bindings stay crisp.
-   - For die-cut badges using a generated transparent emblem, set `"shape": "none"`, `"borderWidth": 0`, and `"backgroundImage": assetUrl`.
-4. **Dry-run complex template specs before committing**:
-   - When constructing or restructuring multiple layers, call `validate_card_spec` first and resolve any out-of-bounds, overlapping, or duplicate-ID warnings.
-5. **Commit atomically with optimistic concurrency**:
-   - Call `apply_project_changes` with:
-     - `projectId`
-     - `expectedVersion` (exact integer returned by the latest read)
-     - `changeId` (unique per logical mutation, e.g., `tpl-layout-<timestamp>-<short-id>`, reused only on retry of the exact same change)
-     - `changes`: 1–30 atomic operations (`update_canvas`, `upsert_elements`, `set_style_rules`, `add_fields`, etc.)
-   - If a version conflict occurs, re-read via `get_template` or `get_project`, reconcile your changes against the latest state, and retry with the new `expectedVersion` and a fresh `changeId`.
+1. **Choose the right mode**:
+   - **`mode: "basic"`**: Fast, structured multi-layer card template bound to the project's actual fields. Works immediately with zero external image API keys.
+   - **`mode: "advanced"`**: Generates a bespoke unlettered AI surface plate (and optional die-cut transparent badge emblem via `generateBadgeEmblem: true`) using the user's configured image keys, wires it into the canvas, and polishes spacing/alignment automatically.
+   - **Reference Image Styling**: Pass `referenceImageUrl` (public HTTPS raster image) or `referenceImageDataUrl` (or describe the reference image the user attached in chat) so Card Forge extracts the exact palette, luminance zones, warmth, metallic trim, and mood into the new template.
+2. **Create vs. Update**:
+   - Omit `targetTemplateId` to add a brand-new template alongside existing ones (sets it active by default via `setActive: true`).
+   - Pass `targetTemplateId: "active"` (or a specific template ID) to redesign an existing template in place.
+   - Pass `dryRun: true` first whenever the user wants to inspect or tweak coordinates before saving.
 
-## Conditional Style Rules (`set_style_rules`)
+## Managing Multiple Templates & Precision Layer Edits
 
-- `targetId` accepts `"canvas"` or any element `id` from `get_template`.
-- Supported operators: `"equals"`, `"not_equals"`, `"contains"`, `"gt"`, `"lt"`, `"not_empty"`.
-- Common overrides: `backgroundColor`, `gradientTo`, `borderColor`, `fill`, `color`, `icon`, `shadow`, `shadowColor`, `hidden`.
-- Always read existing `styleRules` before calling `set_style_rules`, because `set_style_rules` replaces the full array on the target template.
+1. **Inspect first**: Call `list_projects` and `get_template` (`templateId: "active"`) to retrieve current `version`, `canvas`, `elements`, `styleRules`, and `fields`.
+2. **Canvas & layer contract**:
+   - Keep elements inside `canvas.width` × `canvas.height` with safe margins (`16px`–`24px`).
+   - Supported types: `"shape"`, `"image-placeholder"`, `"text"`, `"badge"`, `"image"`, `"group"`.
+   - Bind text/badge/image slots to real project `fields` names (or `{field}` interpolation) and maintain clean `zIndex` ordering (`backdrop < artwork < frame < text/badges`).
+3. **Custom AI artwork assets (`generate_card_asset`)**:
+   - Use `role: "surface_plate"`, `"frame_overlay"`, `"art_frame"`, `"banner_plaque"`, `"badge_emblem"`, `"watermark"`, or `"illustration"`.
+   - Always prompt for **unlettered** physical materials with zero embedded text or digits.
+   - For die-cut badges using a transparent emblem, set `"shape": "none"`, `"borderWidth": 0`, `"fill": "transparent"`, and `"backgroundImage": assetUrl`.
+4. **Dry-run & atomic commit**:
+   - Validate hand-built specs with `validate_card_spec`.
+   - Commit via `apply_project_changes` (`create_template`, `duplicate_template`, `rename_template`, `delete_template`, `set_active_template`, `update_canvas`, `upsert_elements`, `set_style_rules`) with exact `expectedVersion` and a unique `changeId`.
+   - Always read existing `styleRules` before calling `set_style_rules`, because it replaces the full array on the target template.

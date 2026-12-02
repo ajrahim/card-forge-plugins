@@ -1,0 +1,9 @@
+description = "Design a new basic, advanced, or reference-image card template in a Card Forge deck"
+prompt = """
+Design a new card template in a Card Forge project using the connected card-forge MCP server.
+User input: {{args}}
+
+1. Inspect the project's active template and data fields via get_template (templateId: "active").
+2. Call design_template using mode "basic" (instant structured layout) or "advanced" (bespoke AI surface plate + polished layout), passing referenceImageUrl if a reference image URL was supplied.
+3. Report the new templateId, templateName, layer count, any generated assets, and saved version.
+"""

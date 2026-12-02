@@ -1,0 +1,8 @@
+description = "Search for a card, keyword, faction, or mechanic across all Card Forge projects"
+prompt = """
+Search across all accessible Card Forge projects using the connected card-forge MCP server.
+User input: {{args}}
+
+1. Call search_cards_across_projects with the user's query (and optional filterField/filterValue or missingImageField).
+2. Present all matches grouped by projectName with rowIndex, matchedFields, and key card stats, and offer to edit or copy matched cards into another deck.
+"""
