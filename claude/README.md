@@ -1,4 +1,4 @@
-# Card Forge — Official Claude MCP Plugin
+# Card Forge â€” Official Claude MCP Plugin
 
 Connect **Claude** (Claude.ai, Claude Desktop, Claude Cowork, and Claude Code) directly to your live [Card Forge](https://www.cardxforge.com) tabletop & TCG studio workspace over Streamable HTTP MCP with OAuth 2.1 + PKCE.
 
@@ -22,16 +22,16 @@ Connect **Claude** (Claude.ai, Claude Desktop, Claude Cowork, and Claude Code) d
 | `query_cards` | `projects.read` | Filter cards by keyword, exact field match, or missing artwork slots |
 | `validate_card_spec` | `projects.read` | Dry-run validate and normalize a card layout spec without saving |
 | `generate_card_asset` | `projects.write` | Generate unlettered TCG foil plates, transparent frames, die-cut badges, or card art |
-| `apply_project_changes` | `projects.write` | Atomically commit 1–30 edits (`add_fields`, `append_cards`, `update_card`, `delete_cards`, `update_canvas`, `upsert_elements`, `set_style_rules`) guarded by `expectedVersion` and `changeId` |
+| `apply_project_changes` | `projects.write` | Atomically commit 1â€“30 edits (`add_fields`, `append_cards`, `update_card`, `delete_cards`, `update_canvas`, `upsert_elements`, `set_style_rules`) guarded by `expectedVersion` and `changeId` |
 
 ### Bundled Skills & Slash Commands
 - **Skills (`skills/`)**
-  - `card-template-designer` — Inspect-first layout editing, asset generation, spec validation, and conditional `styleRules`.
-  - `deck-balancer-and-qa` — Stat/cost curve balancing, batch card authoring, and pre-print artwork QA.
+  - `card-template-designer` â€” Inspect-first layout editing, asset generation, spec validation, and conditional `styleRules`.
+  - `deck-balancer-and-qa` â€” Stat/cost curve balancing, batch card authoring, and pre-print artwork QA.
 - **Slash Commands (`commands/`)**
-  - `/card-forge:balance-deck` — Audit and rebalance deck cost/stat curves.
-  - `/card-forge:audit-artwork` — Find cards missing artwork before print export.
-  - `/card-forge:style-factions` — Generate data-driven faction/rarity `styleRules`.
+  - `/cardxforge:balance-deck` â€” Audit and rebalance deck cost/stat curves.
+  - `/cardxforge:audit-artwork` â€” Find cards missing artwork before print export.
+  - `/cardxforge:style-factions` â€” Generate data-driven faction/rarity `styleRules`.
 
 ---
 
